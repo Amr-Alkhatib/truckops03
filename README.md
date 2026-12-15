@@ -33,10 +33,10 @@ Every quote used to be done by hand. For each event, staff had to check the town
 | **Solver** (`src/lib/engine/solver.ts`) | Backtracking search, most-constrained booking first, branch & bound on a lexicographic cost: feasibility → fewest trucks → fewest changes to existing bookings → shortest trips → generator cost → permit cost → balanced utilisation. Pure and deterministic. |
 | **Constraints** | Truck capacity and diets (vegan, gluten-free, halal), crew-per-day limits with day-type-aware crew mapping, relief crews for long events, pair rules ("never at the same event"), vehicle height vs. clearance, 400 V power or a generator, space per town, locked bookings. |
 | **Infeasibility diagnosis** | Constraint families are relaxed one at a time to identify which one blocks the plan, so staff see a reason instead of "no solution". |
-| **Pricing engine** (`src/lib/engine/engine.ts`) | Builds the quote line by line: travel zones per truck from its own depot (OSRM road distance, cached), weekend surcharge on food only, permit fees as a pass-through (§10 UStG), 7 % / 19 % VAT. |
+| **Pricing engine** (`src/lib/engine/quote.ts`) | Builds the quote in three phases: event checks (`quote-checks.ts`), truck assignment (`quote-assignment.ts`) and priced lines (`quote-lines.ts`), with travel zones per truck from its own depot (OSRM road distance, cached), weekend surcharge on food only, permit fees as a pass-through (§10 UStG), 7 % / 19 % VAT. `engine.ts` lists the engine's public functions and where each one lives. |
 | **Data integrity in PostgreSQL** | Triggers reject manual edits to computed fields (totals, VAT, assignments) and to locked system rules. `commit_day_plan` takes a per-date advisory lock and rejects stale plans by snapshot hash, so two planners can't double-book a truck. |
 | **Re-planning** | Any change (new booking, fleet edit, blackout, price change) re-runs the solver for future dates. Bookings that no longer fit become *Conflict* with a reason and are never cancelled silently. |
-| **Tests** | 44 tests across the pricing engine, rules, solver and depot logic (`bunx vitest run`). |
+| **Tests** | 48 tests across the pricing engine, rules, solver and depot logic (`bunx vitest run`). |
  
 ## Tech stack
  
