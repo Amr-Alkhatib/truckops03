@@ -5,6 +5,8 @@
 A client books an event, gets a live, legally correct quote in seconds and sees exactly which trucks will come. If the event can't be served, it gets a plain-language reason and the nearest dates that would work.
  
 **Live demo:** https://truckops03.lovable.app · Built for a real problem brought by a partner company to the TUM Business Game (October 2026).
+
+By **[Amr Alkhatib](https://amralkhatib.de)**, Information Engineering student at TUM Heilbronn. More projects at [amralkhatib.de](https://amralkhatib.de).
  
 <!-- Add a screenshot: put an image at docs/screenshot.png and remove these comment markers.
 ![TruckOps booking flow](docs/screenshot.png)
